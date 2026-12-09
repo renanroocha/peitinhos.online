@@ -58,8 +58,8 @@
 
   let accX = 0, accY = 0;
   function impulso(ix, iy) {
-    accX = clamp(accX + ix, 6);
-    accY = clamp(accY + iy, 12);
+    accX = clamp(accX + ix, 10);
+    accY = clamp(accY + iy, 16);
   }
 
   // Mouse / toque: o delta do ponteiro vira impulso.
@@ -70,16 +70,35 @@
   });
   addEventListener('pointerleave', () => { ultimo = null; });
 
-  // Celular: aceleração do aparelho (inércia: sentido contrário).
+  // Celular: soma dois sinais (inércia: sentido contrário).
+  // 1) aceleração linear: sacudir / pular com o aparelho;
+  // 2) variação da gravidade: inclinar ou virar o aparelho, que é o gesto mais comum.
   // Ganho vertical maior que o lateral: pular / sacudir para cima e para baixo rende mais.
   let gAnterior = null;
+  const diag = { eventos: 0, a: null, g: null };
   function aoMover(e) {
+    let ix = 0, iy = 0;
     const a = e.acceleration;
-    if (a && a.x !== null) { impulso(-a.x * 0.7, a.y * 2.6); return; }
+    if (a && a.x !== null) { ix -= a.x * 1.3; iy += a.y * 3.6; }
     const g = e.accelerationIncludingGravity;
-    if (!g || g.x === null) return;
-    if (gAnterior) impulso(-(g.x - gAnterior.x) * 0.8, (g.y - gAnterior.y) * 2.9);
-    gAnterior = { x: g.x, y: g.y };
+    if (g && g.x !== null) {
+      if (gAnterior) { ix -= (g.x - gAnterior.x) * 1.4; iy += (g.y - gAnterior.y) * 3; }
+      gAnterior = { x: g.x, y: g.y };
+    }
+    impulso(ix, iy);
+    diag.eventos++; diag.a = a; diag.g = g;
+  }
+
+  // Diagnóstico: abra com ?debug para ver na tela se o sensor está mandando dados.
+  if (/[?&]debug/.test(location.search)) {
+    const dica = document.getElementById('dica');
+    const f = v => (v === null || v === undefined) ? '—' : v.toFixed(1);
+    setInterval(() => {
+      const a = diag.a || {}, g = diag.g || {};
+      dica.textContent = `sensor: ${typeof DeviceMotionEvent === 'undefined' ? 'indisponível' : diag.eventos + ' eventos'}` +
+        ` | a ${f(a.x)} ${f(a.y)} ${f(a.z)} | g ${f(g.x)} ${f(g.y)} ${f(g.z)}` +
+        ` | ${isSecureContext ? 'https' : 'SEM https'}`;
+    }, 250);
   }
 
   const botao = document.getElementById('ativar');
