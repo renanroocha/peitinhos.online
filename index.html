@@ -7,268 +7,78 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; }
   body {
-    background: radial-gradient(120% 90% at 50% 28%, #2b1216 0%, #1b0b0e 55%, #120709 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(120% 100% at 50% 45%, #454543 0%, #3a3a3a 60%, #2c2c2c 100%);
     touch-action: none;
     font-family: system-ui, sans-serif;
   }
-  svg { width: min(92vw, 56vh); height: auto; display: block; }
-  p { margin: 12px 0 0; color: #e9d9c8; font-weight: 500; letter-spacing: .4px; text-align: center; opacity: .85; font-size: 14px; }
+  /* Paisagem: a foto cobre a tela inteira. */
+  #tela {
+    position: absolute; inset: 0; width: 100vw; height: 100vh; display: block;
+    object-fit: cover; object-position: 46.5% 55%;
+  }
+  /* Retrato (celular em pé): enquadra o busto na largura, cortando os braços. */
+  @media (orientation: portrait) {
+    #tela { inset: auto; width: 185vw; height: auto; left: -36.5vw; top: 46%; transform: translateY(-50%); }
+  }
+  #ui { position: absolute; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; }
+  p { margin: 0; color: #eee; font-weight: 500; letter-spacing: .4px; text-align: center; opacity: .8; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
   button {
-    margin-top: 10px; padding: 10px 20px; border: 1px solid rgba(255,95,126,.35); border-radius: 999px;
-    background: linear-gradient(#b3122f, #8f0f28); color: #ffe3ea; font-size: 15px; font-weight: 700; cursor: pointer;
+    margin-top: 10px; padding: 10px 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+    background: rgba(20,20,20,.55); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
   }
   button[hidden] { display: none; }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 400 560" role="img" aria-label="Ilustração realista de uma mulher de vestido branco de cetim, vista do pescoço para baixo, com tecido em movimento físico">
-<defs>
-  <!-- pele -->
-  <linearGradient id="gPele" x1="0" y1="0" x2="1" y2="0.3">
-    <stop offset="0" stop-color="#f6d3ba"/>
-    <stop offset=".45" stop-color="#e9b596"/>
-    <stop offset=".78" stop-color="#d39878"/>
-    <stop offset="1" stop-color="#bd7d60"/>
-  </linearGradient>
-  <radialGradient id="gMama" cx=".4" cy=".34" r=".8">
-    <stop offset="0" stop-color="#fbddc9"/>
-    <stop offset=".55" stop-color="#efc1a3"/>
-    <stop offset=".85" stop-color="#d89c7d"/>
-    <stop offset="1" stop-color="#b3765a"/>
-  </radialGradient>
-  <linearGradient id="gBracoE" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#f4d2b8"/>
-    <stop offset=".55" stop-color="#dda887"/>
-    <stop offset="1" stop-color="#c68365"/>
-  </linearGradient>
-  <linearGradient id="gBracoD" x1="1" y1="0" x2="0" y2="0">
-    <stop offset="0" stop-color="#f4d2b8"/>
-    <stop offset=".55" stop-color="#dda887"/>
-    <stop offset="1" stop-color="#c68365"/>
-  </linearGradient>
-  <!-- seda do vestido -->
-  <linearGradient id="gSeda" x1=".15" y1="0" x2=".6" y2="1">
-    <stop offset="0" stop-color="#ffffff"/>
-    <stop offset=".3" stop-color="#f3eeeb"/>
-    <stop offset=".68" stop-color="#d8cfcb"/>
-    <stop offset="1" stop-color="#aea39f"/>
-  </linearGradient>
-  <!-- cabelo -->
-  <linearGradient id="gCabelo" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#2a1610"/>
-    <stop offset=".6" stop-color="#1a0d08"/>
-    <stop offset="1" stop-color="#0e0604"/>
-  </linearGradient>
-  <!-- brilho e bordas -->
-  <radialGradient id="gBrilho" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
-    <stop offset=".55" stop-color="#ffffff" stop-opacity=".28"/>
-    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="gBorda" cx=".42" cy=".36" r=".62">
-    <stop offset="0" stop-color="#000000" stop-opacity="0"/>
-    <stop offset=".72" stop-color="#000000" stop-opacity="0"/>
-    <stop offset=".88" stop-color="#4a1510" stop-opacity=".3"/>
-    <stop offset="1" stop-color="#2c0508" stop-opacity=".55"/>
-  </radialGradient>
-  <radialGradient id="gVinheta" cx=".5" cy=".42" r=".8">
-    <stop offset="0" stop-color="#000000" stop-opacity="0"/>
-    <stop offset=".7" stop-color="#000000" stop-opacity="0"/>
-    <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
-  </radialGradient>
-  <linearGradient id="gFade" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#17090c"/>
-    <stop offset="1" stop-color="#17090c" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="gFadeB" x1="0" y1="1" x2="0" y2="0">
-    <stop offset="0" stop-color="#17090c"/>
-    <stop offset="1" stop-color="#17090c" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="gOuro" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f6dfae"/>
-    <stop offset=".5" stop-color="#caa04a"/>
-    <stop offset="1" stop-color="#8a5f1c"/>
-  </linearGradient>
-  <!-- desfoques suaves para as sombras (camadas estáticas) -->
-  <filter id="fB2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
-  <filter id="fB4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
-  <filter id="fB6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-  <filter id="fB8" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
-  <clipPath id="clipE"><circle cx="146" cy="248" r="66"/></clipPath>
-  <clipPath id="clipD"><circle cx="254" cy="248" r="66"/></clipPath>
-</defs>
-
-<!-- cabelo de fundo -->
-<g fill="url(#gCabelo)">
-  <path d="M146,-16 C116,-6 104,30 110,78 L290,78 C296,30 284,-6 254,-16 Z"/>
-  <path d="M112,52 C92,102 82,180 88,270 C92,346 100,420 114,488 L158,488 C148,420 142,350 145,280 C148,206 144,130 138,66 Z"/>
-  <path d="M288,52 C308,102 318,180 312,270 C308,346 300,420 286,488 L242,488 C252,420 258,350 255,280 C252,206 256,130 262,66 Z"/>
-</g>
-<g fill="none" opacity=".55">
-  <path d="M100,140 C96,220 96,300 104,380" stroke="#6a3c24" stroke-width="6" filter="url(#fB2)"/>
-  <path d="M300,140 C304,220 304,300 296,380" stroke="#6a3c24" stroke-width="6" filter="url(#fB2)"/>
-  <path d="M104,120 C94,210 94,300 102,390" stroke="#8a5a3a" stroke-width="2" opacity=".5" filter="url(#fB2)"/>
-  <path d="M296,120 C306,210 306,300 298,390" stroke="#8a5a3a" stroke-width="2" opacity=".5" filter="url(#fB2)"/>
-</g>
-
-<!-- braços (atrás do tronco) -->
-<path d="M93,158 C83,176 79,208 81,242 C84,296 82,350 80,400 C78,452 76,506 75,562 L126,562 C126,514 124,468 120,424 C116,384 114,340 117,300 C120,268 125,240 122,210 C118,182 106,166 93,158 Z" fill="url(#gBracoE)"/>
-<path d="M307,158 C317,176 321,208 319,242 C316,296 318,350 320,400 C322,452 324,506 325,562 L274,562 C274,514 276,468 280,424 C284,384 286,340 283,300 C280,268 275,240 278,210 C282,182 294,166 307,158 Z" fill="url(#gBracoD)"/>
-<g fill="none">
-  <path d="M120,230 C123,280 120,340 116,400" stroke="#9a5a42" stroke-width="8" opacity=".5" filter="url(#fB6)"/>
-  <path d="M84,240 C82,300 80,360 79,430" stroke="#ffe0c4" stroke-width="3" opacity=".5" filter="url(#fB2)"/>
-  <path d="M280,230 C277,280 280,340 284,400" stroke="#8a4a34" stroke-width="9" opacity=".5" filter="url(#fB6)"/>
-  <path d="M316,240 C318,300 320,360 321,430" stroke="#d9a58c" stroke-width="3" opacity=".4" filter="url(#fB2)"/>
-</g>
-
-<!-- tronco, ombros e pescoço -->
-<path d="M168,-4 C167,26 166,52 163,74 C146,90 122,102 108,120 C97,134 92,156 94,182 C103,203 117,217 124,234 C130,248 132,260 132,274 C126,302 128,332 133,362 C136,382 140,400 146,428 C150,452 150,478 151,506 C152,528 153,548 153,562 L247,562 C247,548 248,528 249,506 C250,478 250,452 254,428 C260,400 264,382 267,362 C272,332 274,302 268,274 C268,260 270,248 276,234 C283,217 297,203 306,182 C308,156 303,134 292,120 C278,102 254,90 237,74 C234,52 233,26 232,-4 Z" fill="url(#gPele)"/>
-
-<!-- sombreamento do corpo -->
-<g fill="none">
-  <ellipse cx="200" cy="-8" rx="40" ry="20" fill="#8a4e36" opacity=".5" filter="url(#fB6)"/>
-  <path d="M172,8 C170,34 169,58 172,80" stroke="#c78a68" stroke-width="7" opacity=".55" filter="url(#fB2)"/>
-  <path d="M228,8 C230,34 231,58 228,80" stroke="#a86a4e" stroke-width="9" opacity=".6" filter="url(#fB2)"/>
-  <ellipse cx="200" cy="34" rx="17" ry="26" fill="#f9dcc6" opacity=".5" filter="url(#fB4)"/>
-  <path d="M150,88 C130,98 116,108 108,120" stroke="#b06b4e" stroke-width="4" opacity=".3" filter="url(#fB4)"/>
-  <path d="M250,88 C270,98 284,108 292,120" stroke="#8a4a34" stroke-width="4" opacity=".35" filter="url(#fB4)"/>
-  <path d="M158,100 Q178,108 196,104" stroke="#f6d8c2" stroke-width="4" opacity=".6" filter="url(#fB2)"/>
-  <path d="M242,100 Q222,108 204,104" stroke="#f6d8c2" stroke-width="4" opacity=".6" filter="url(#fB2)"/>
-  <path d="M158,104 Q178,112 196,108" stroke="#b06b4e" stroke-width="3" opacity=".3" filter="url(#fB2)"/>
-  <path d="M242,104 Q222,112 204,108" stroke="#b06b4e" stroke-width="3" opacity=".3" filter="url(#fB2)"/>
-  <path d="M200,116 L198,168" stroke="#bf7f5f" stroke-width="6" opacity=".35" filter="url(#fB4)"/>
-  <ellipse cx="168" cy="150" rx="40" ry="28" fill="#ffe6d0" opacity=".45" filter="url(#fB8)"/>
-  <ellipse cx="240" cy="150" rx="42" ry="28" fill="#b97c62" opacity=".35" filter="url(#fB8)"/>
-  <ellipse cx="104" cy="168" rx="18" ry="26" fill="#ffe9d4" opacity=".4" filter="url(#fB8)"/>
-  <ellipse cx="296" cy="168" rx="18" ry="26" fill="#d9a888" opacity=".3" filter="url(#fB8)"/>
-  <ellipse cx="126" cy="244" rx="10" ry="16" fill="#8a4632" opacity=".5" filter="url(#fB4)"/>
-  <ellipse cx="274" cy="244" rx="10" ry="16" fill="#8a4632" opacity=".5" filter="url(#fB4)"/>
-  <path d="M96,180 C104,204 118,218 125,235" stroke="#a05a40" stroke-width="5" opacity=".5" filter="url(#fB4)"/>
-  <path d="M304,180 C296,204 282,218 275,235" stroke="#a05a40" stroke-width="5" opacity=".5" filter="url(#fB4)"/>
-</g>
-
-<!-- gargantilha -->
-<g>
-  <path d="M165,42 Q200,62 235,42" stroke="#5e0d1c" stroke-width="8" fill="none"/>
-  <path d="M167,40 Q200,57 233,40" stroke="#94243c" stroke-width="2" opacity=".8" fill="none"/>
-  <circle cx="200" cy="68" r="4.5" fill="url(#gOuro)" stroke="#6b4a16" stroke-width=".8"/>
-  <circle cx="198.6" cy="66.6" r="1.4" fill="#ffffff" opacity=".8"/>
-</g>
-
-<!-- vestido de seda (base estática por baixo dos bojos) -->
-<g>
-  <path d="M116,214 C140,196 166,200 200,256 C234,200 260,196 284,214 C290,226 292,244 290,266 C288,290 285,318 279,350 C275,374 266,398 259,426 C253,450 250,476 249,510 C248,532 248,548 248,562 L152,562 C152,548 152,532 151,510 C150,476 147,450 141,426 C134,398 125,374 121,350 C115,318 112,290 110,266 C108,244 110,226 116,214 Z" fill="url(#gSeda)"/>
-  <path d="M116,214 C140,196 166,200 200,256 C234,200 260,196 284,214" stroke="#8a3a30" stroke-width="7" opacity=".45" filter="url(#fB4)" fill="none"/>
-  <path d="M116,214 C108,232 106,264 110,300 C114,334 118,356 125,380" stroke="#ffffff" stroke-width="10" opacity=".5" filter="url(#fB8)" fill="none"/>
-  <path d="M284,214 C292,232 292,246 290,268 C288,292 285,320 279,352" stroke="#6e625e" stroke-width="16" opacity=".7" filter="url(#fB8)" fill="none"/>
-  <path d="M150,300 C168,340 162,420 150,480" stroke="#ffffff" stroke-width="16" opacity=".28" filter="url(#fB8)" fill="none"/>
-  <ellipse cx="176" cy="520" rx="26" ry="40" fill="#ffffff" opacity=".3" filter="url(#fB8)"/>
-  <path d="M200,258 C198,320 198,400 199,472" stroke="#9c908c" stroke-width="2.4" opacity=".6" fill="none"/>
-  <path d="M201.4,258 C199.4,320 199.4,400 200.4,472" stroke="#ffffff" stroke-width="1" opacity=".3" fill="none"/>
-  <path d="M162,250 C158,320 156,400 158,452" stroke="#a3958f" stroke-width="2" opacity=".3" fill="none"/>
-  <path d="M238,250 C242,320 244,400 242,452" stroke="#a3958f" stroke-width="2" opacity=".3" fill="none"/>
-  <ellipse cx="124" cy="342" rx="72" ry="15" fill="#5e524f" opacity=".55" filter="url(#fB6)"/>
-  <ellipse cx="276" cy="342" rx="72" ry="15" fill="#5e524f" opacity=".55" filter="url(#fB6)"/>
-  <ellipse cx="200" cy="252" rx="13" ry="24" fill="#7a3a30" opacity=".5" filter="url(#fB4)"/>
-</g>
-
-<!-- bojos: esfera de pele com seda recortada no decote (movem com a física) -->
-<g id="seioE">
-  <circle cx="146" cy="248" r="66" fill="url(#gMama)"/>
-  <ellipse cx="122" cy="206" rx="12" ry="7" fill="#ffe4d2" opacity=".5"/>
-  <g clip-path="url(#clipE)">
-    <path d="M84,246 C96,228 108,220 116,214 C140,196 166,200 200,256 L214,306 L214,346 L84,346 Z" fill="url(#gSeda)"/>
-    <ellipse cx="132" cy="232" rx="30" ry="19" fill="url(#gBrilho)" opacity=".5"/>
-    <path d="M96,296 Q146,312 196,300" stroke="#a1948f" stroke-width="2.5" opacity=".5" fill="none"/>
-    <path d="M104,270 Q150,282 194,272" stroke="#ffffff" stroke-width="1.6" opacity=".35" fill="none"/>
-    <path d="M116,214 C140,196 166,200 200,256" stroke="#ffffff" stroke-width="2" opacity=".5" fill="none"/>
-  </g>
-  <circle cx="146" cy="248" r="66" fill="url(#gBorda)"/>
-</g>
-<g id="seioD">
-  <circle cx="254" cy="248" r="66" fill="url(#gMama)"/>
-  <ellipse cx="216" cy="206" rx="12" ry="7" fill="#ffe4d2" opacity=".5"/>
-  <g clip-path="url(#clipD)">
-    <path d="M316,246 C304,228 292,220 284,214 C260,196 234,200 200,256 L186,306 L186,346 L316,346 Z" fill="url(#gSeda)"/>
-    <ellipse cx="268" cy="232" rx="30" ry="19" fill="url(#gBrilho)" opacity=".5"/>
-    <path d="M304,296 Q254,312 204,300" stroke="#a1948f" stroke-width="2.5" opacity=".5" fill="none"/>
-    <path d="M296,270 Q250,282 206,272" stroke="#ffffff" stroke-width="1.6" opacity=".35" fill="none"/>
-    <path d="M200,256 C234,200 260,196 284,214" stroke="#ffffff" stroke-width="2" opacity=".5" fill="none"/>
-  </g>
-  <circle cx="254" cy="248" r="66" fill="url(#gBorda)"/>
-</g>
-
-<!-- mechas frontais (estáticas) -->
-<g fill="url(#gCabelo)">
-  <path d="M142,-8 C122,26 116,72 122,122 C128,168 127,208 115,242 C107,263 95,279 81,291 C102,288 119,271 130,246 C143,215 146,178 144,136 C142,88 146,36 152,-8 Z"/>
-  <path d="M258,-8 C278,26 284,72 278,122 C272,168 273,208 285,242 C293,263 305,279 319,291 C298,288 281,271 270,246 C257,215 254,178 256,136 C258,88 254,36 248,-8 Z"/>
-</g>
-<g fill="none" opacity=".55">
-  <path d="M136,20 C126,70 128,130 132,170" stroke="#5a2f1c" stroke-width="3" filter="url(#fB2)"/>
-  <path d="M264,20 C274,70 272,130 268,170" stroke="#5a2f1c" stroke-width="3" filter="url(#fB2)"/>
-</g>
-
-<!-- fios soltos com movimento secundário -->
-<g id="fioE" fill="none" stroke="#2a1508" stroke-width="4.5" stroke-linecap="round">
-  <path d="M138,38 C128,104 136,168 128,236 C123,282 112,320 98,352"/>
-</g>
-<g id="fioD" fill="none" stroke="#2a1508" stroke-width="4.5" stroke-linecap="round">
-  <path d="M262,38 C272,104 264,168 272,236 C277,282 288,320 302,352"/>
-</g>
-
-<!-- luz e recorte da moldura -->
-<rect x="0" y="0" width="400" height="560" fill="url(#gVinheta)"/>
-<rect x="0" y="0" width="400" height="46" fill="url(#gFade)"/>
-<rect x="0" y="514" width="400" height="46" fill="url(#gFadeB)"/>
-</svg>
-
-<p id="dica">Mova o mouse ou balance o celular</p>
-<button id="ativar" hidden>Ativar sensor de movimento</button>
+<canvas id="tela" role="img" aria-label="Foto de um busto feminino de sutiã com movimento físico"></canvas>
+<div id="ui">
+  <p id="dica">Mova o mouse ou balance o celular</p>
+  <button id="ativar" hidden>Ativar sensor de movimento</button>
+</div>
 
 <script>
 (() => {
-  // Molas: constantes menores = peso maior; cada lado levemente diferente
+  const IMG_W = 2000, IMG_H = 1280;
+  // Região de cada bojo na foto (px da imagem): centro e raios da área que se deforma.
+  const REG = [
+    { c: [640, 770], r: [330, 340] },
+    { c: [1175, 760], r: [370, 350] },
+  ];
+  const PX = 1.25; // unidades da física -> px da imagem
+
+  // Molas: mais macias na vertical para o pulo render; lados levemente diferentes
   // para o balanço nunca ficar sincronizado.
   const seios = [
-    { el: document.getElementById('seioE'), cx: 146, cy: 248, k: .032, ky: .06,  c: .026, cyv: .045, gx: 1 },
-    { el: document.getElementById('seioD'), cx: 254, cy: 248, k: .027, ky: .052, c: .022, cyv: .04,  gx: .9 },
-  ].map(s => Object.assign(s, { x: 0, y: 0, vx: 0, vy: 0, r: 0, rv: 0 }));
+    { k: .034, ky: .036, c: .03,  cyv: .022, gx: 1 },
+    { k: .03,  ky: .032, c: .026, cyv: .02,  gx: .9 },
+  ].map(s => Object.assign(s, { x: 0, y: 0, vx: 0, vy: 0 }));
 
-  // Fios de cabelo soltos: molas fracas e atrasadas (movimento secundário).
-  const fios = [
-    { el: document.getElementById('fioE'), ax: 138, ay: 38, k: .012, c: .02,  x: 0, y: 0, vx: 0, vy: 0 },
-    { el: document.getElementById('fioD'), ax: 262, ay: 38, k: .011, c: .019, x: 0, y: 0, vx: 0, vy: 0 },
-  ];
-
-  // Tamanho e afastamento base dos bojos (escala em torno do centro + deslocamento para fora).
-  const TAM = 1.3, AFAST = 22;
-  const LIMX = 40, LIMY = 46, MAXV = 13;
+  const LIMX = 34, LIMY = 46;
   const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
-  // Impulsos acumulados entre os quadros.
   let accX = 0, accY = 0;
   function impulso(ix, iy) {
-    accX = clamp(accX + ix, 14);
-    accY = clamp(accY + iy, 14);
+    accX = clamp(accX + ix, 6);
+    accY = clamp(accY + iy, 12);
   }
 
   // Mouse / toque: o delta do ponteiro vira impulso.
   let ultimo = null;
   addEventListener('pointermove', (e) => {
-    if (ultimo) impulso((e.clientX - ultimo.x) * 0.1, (e.clientY - ultimo.y) * 0.1);
+    if (ultimo) impulso((e.clientX - ultimo.x) * 0.04, (e.clientY - ultimo.y) * 0.12);
     ultimo = { x: e.clientX, y: e.clientY };
   });
   addEventListener('pointerleave', () => { ultimo = null; });
 
   // Celular: aceleração do aparelho (inércia: sentido contrário).
+  // Ganho vertical maior que o lateral: pular / sacudir para cima e para baixo rende mais.
   let gAnterior = null;
   function aoMover(e) {
     const a = e.acceleration;
-    if (a && a.x !== null) { impulso(-a.x * 3, a.y * 3); return; }
+    if (a && a.x !== null) { impulso(-a.x * 0.7, a.y * 2.6); return; }
     const g = e.accelerationIncludingGravity;
     if (!g || g.x === null) return;
-    if (gAnterior) impulso(-(g.x - gAnterior.x) * 3.4, (g.y - gAnterior.y) * 3.4);
+    if (gAnterior) impulso(-(g.x - gAnterior.x) * 0.8, (g.y - gAnterior.y) * 2.9);
     gAnterior = { x: g.x, y: g.y };
   }
 
@@ -290,77 +100,113 @@
     }
   }
 
-  let t = 0, prev = performance.now();
-  function quadro(now) {
-    // dt normalizado (1 = quadro de 60 fps): física estável em qualquer taxa de atualização.
-    const dt = clamp((now - prev) / 16.667, 0.1, 3);
-    prev = now;
-    t += dt * 16.667;
-    const ix = accX, iy = accY;
-    accX = 0; accY = 0;
+  // ---------- WebGL: desenha a foto deformando a região de cada bojo ----------
+  const canvas = document.getElementById('tela');
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
 
-    for (const s of seios) {
-      s.vx += (-s.k * s.x - s.c * s.vx) * dt;
-      s.vy += (-s.ky * s.y - s.cyv * s.vy) * dt;
-      s.rv += (-0.015 * s.r - 0.07 * s.rv) * dt;
+  const VS = `attribute vec2 p; varying vec2 uv;
+    void main() { uv = p * .5 + .5; uv.y = 1. - uv.y; gl_Position = vec4(p, 0., 1.); }`;
+  // Mapeamento inverso: para cada pixel da tela, de onde ler na foto.
+  // Dentro da região o deslocamento é total; nas bordas cai suave até zero,
+  // para a pele em volta esticar junto em vez de rasgar.
+  const FS = `precision highp float;
+    uniform sampler2D img; uniform vec2 tam;
+    uniform vec2 c0, r0, o0, s0, c1, r1, o1, s1;
+    varying vec2 uv;
+    vec2 desloc(vec2 p, vec2 c, vec2 r, vec2 o, vec2 s) {
+      float d = length((p - c) / r);
+      float w = 1. - smoothstep(.35, 1., d);
+      vec2 escalado = c + (p - c) / s;
+      return ((escalado - p) - o) * w;
     }
+    void main() {
+      vec2 p = uv * tam;
+      p += desloc(p, c0, r0, o0, s0) + desloc(p, c1, r1, o1, s1);
+      gl_FragColor = texture2D(img, clamp(p / tam, 0., 1.));
+    }`;
 
-    // Colisão suave entre os lados: quando se aproximam demais, empurra para fora.
-    const gap = 108 + 2 * AFAST + seios[1].x - seios[0].x;
-    let sq = 0;
-    if (gap < 100) {
-      const p = 100 - gap;
-      sq = Math.min(p * 0.002, 0.05);
-      seios[0].vx -= p * 0.012 * dt;
-      seios[1].vx += p * 0.012 * dt;
-    }
-
-    for (const s of seios) {
-      s.vx += ix * s.gx;
-      s.vy += iy * s.gx;
-      s.x += s.vx * dt;
-      s.y += s.vy * dt;
-      s.r += s.rv * dt;
-      // Limites com restituição: quica suave em vez de travar.
-      if (s.x > LIMX) { s.x = LIMX; if (s.vx > 0) s.vx *= -0.5; }
-      else if (s.x < -LIMX) { s.x = -LIMX; if (s.vx < 0) s.vx *= -0.5; }
-      if (s.y > LIMY) { s.y = LIMY; if (s.vy > 0) s.vy *= -0.5; }
-      else if (s.y < -LIMY) { s.y = -LIMY; if (s.vy < 0) s.vy *= -0.5; }
-      s.r = clamp(s.r, 9);
-      s.rv = clamp(s.rv, 2.5);
-    }
-
-    // Respiração em repouso: oscilação lenta que mantém a cena viva.
-    const breX = Math.sin(t * 0.0008);
-    const breY = Math.sin(t * 0.0018) * 1.6 + Math.sin(t * 0.0032 + 1.2) * 0.5;
-
-    seios.forEach((s, i) => {
-      const xr = s.x + breX * 0.7 + (i ? 0.25 + AFAST : -0.25 - AFAST);
-      const yr = s.y + breY * (i ? 0.95 : 1.0);
-      const rr = clamp(s.r - xr * 0.06, 10);
-      const sx = TAM * (1 - s.y * 0.002 - s.x * 0.0016 - sq);
-      const sy = TAM * (1 + s.y * 0.0045 + sq * 0.6);
-      s.el.setAttribute('transform',
-        `translate(${xr.toFixed(2)} ${yr.toFixed(2)})` +
-        ` translate(${s.cx} ${s.cy}) rotate(${rr.toFixed(2)})` +
-        ` scale(${sx.toFixed(3)} ${sy.toFixed(3)})` +
-        ` translate(${-s.cx} ${-s.cy})`);
-    });
-
-    for (const f of fios) {
-      f.vx += (-f.k * f.x - f.c * f.vx) * dt + ix * 0.35;
-      f.vy += (-f.k * f.y - f.c * f.vy) * dt + iy * 0.35;
-      f.x = clamp(f.x + f.vx * dt, 9);
-      f.y = clamp(f.y + f.vy * dt, 9);
-      const rot = clamp(f.x * 0.9, 12) + Math.sin(t * 0.0013 + (f === fios[0] ? 0 : 1.7)) * 1.4;
-      f.el.setAttribute('transform',
-        `translate(${f.x.toFixed(2)} ${(f.y + breY * 0.3).toFixed(2)})` +
-        ` rotate(${rot.toFixed(2)} ${f.ax} ${f.ay})`);
-    }
-
-    requestAnimationFrame(quadro);
+  function shader(tipo, src) {
+    const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
   }
-  quadro(performance.now());
+
+  const foto = new Image();
+  const iniciar = () => {
+    // Resolução de desenho: o tamanho exibido x densidade da tela, no máximo o da foto.
+    // A janela (e até a tela) pode medir 0 se a página abrir em segundo plano: aí usa a resolução da foto.
+    const exib = Math.max(screen.width, screen.height, innerWidth, innerHeight) * 1.667;
+    const esc = exib > 0 ? Math.min(1, exib * Math.min(devicePixelRatio || 1, 2) / IMG_W) : 1;
+    canvas.width = Math.round(IMG_W * esc); canvas.height = Math.round(IMG_H * esc);
+
+    if (!gl) { // sem WebGL: mostra a foto parada
+      canvas.getContext('2d').drawImage(foto, 0, 0, canvas.width, canvas.height);
+      return;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog); gl.useProgram(prog);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foto);
+
+    const u = n => gl.getUniformLocation(prog, n);
+    gl.uniform2f(u('tam'), IMG_W, IMG_H);
+    REG.forEach((g, i) => { gl.uniform2fv(u('c' + i), g.c); gl.uniform2fv(u('r' + i), g.r); });
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    let t = 0, prev = performance.now();
+    function quadro(now) {
+      // dt normalizado (1 = quadro de 60 fps): física estável em qualquer taxa de atualização.
+      const dt = clamp((now - prev) / 16.667, 0.1, 3);
+      prev = now;
+      t += dt * 16.667;
+      const ix = accX, iy = accY;
+      accX = 0; accY = 0;
+
+      for (const s of seios) {
+        s.vx += (-s.k * s.x - s.c * s.vx) * dt + ix * s.gx;
+        s.vy += (-s.ky * s.y - s.cyv * s.vy) * dt + iy * s.gx;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        // Limites com restituição: quica suave em vez de travar.
+        if (s.x > LIMX) { s.x = LIMX; if (s.vx > 0) s.vx *= -0.5; }
+        else if (s.x < -LIMX) { s.x = -LIMX; if (s.vx < 0) s.vx *= -0.5; }
+        if (s.y > LIMY) { s.y = LIMY; if (s.vy > 0) s.vy *= -0.5; }
+        else if (s.y < -LIMY) { s.y = -LIMY; if (s.vy < 0) s.vy *= -0.5; }
+      }
+
+      // Respiração em repouso: oscilação lenta que mantém a cena viva.
+      const breY = Math.sin(t * 0.0018) * 1.4 + Math.sin(t * 0.0032 + 1.2) * 0.4;
+
+      seios.forEach((s, i) => {
+        const ox = s.x * PX, oy = (s.y + breY * (i ? 0.95 : 1)) * PX;
+        // Esticar ao descer, achatar ao subir (o volume se conserva).
+        const sy = 1 + s.y * 0.0035, sx = 1 - s.y * 0.0018;
+        gl.uniform2f(u('o' + i), ox, oy);
+        gl.uniform2f(u('s' + i), sx, sy);
+      });
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+  };
+  // Vinda do cache a foto pode já estar pronta: começa na hora em vez de esperar um load que não vem.
+  // Referência global: sem ela o navegador pode descartar a Image antes do load (nada mais aponta para ela).
+  window.fotoBalanco = foto;
+  foto.addEventListener('load', iniciar, { once: true });
+  foto.src = 'img/corpo.jpg';
+  if (foto.complete && foto.naturalWidth) { foto.removeEventListener('load', iniciar); iniciar(); }
 })();
 </script>
 </body>
